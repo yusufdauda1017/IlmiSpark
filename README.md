@@ -1,71 +1,80 @@
-# IlmiSpark - local working demonstration
+# IlmiSpark — Classroom Studio
 
-This is the complete source for the browser prototype used in the supporting-evidence PDF. It uses HTML, CSS and JavaScript. The planned React, TypeScript and Tailwind CSS rewrite is not included or claimed to be complete.
+A browser-based prototype that helps a teacher organise a fictional class, record baseline mathematics assessments, plan revision and compare reassessment scores.
 
-## Run on Windows
+**Status:** Prototype, not a deployed school information system · [Source](https://github.com/yusufdauda1017/IlmiSpark) · Public demo not yet verified
 
-1. Extract this ZIP (right-click > Extract All). Do not run files from inside the ZIP.
-2. Ensure Node.js 18 or newer is installed.
-3. Open the extracted IlmiSpark_Prototype folder in VS Code.
-4. Open Terminal > New Terminal and run:
+## Overview
 
-   npm start
+IlmiSpark demonstrates what lightweight, single-device classroom support could look like in an environment with intermittent connectivity. It uses sample fractions topics and fictional learner codes to demonstrate the software workflow, not actual student outcomes.
 
-5. Open http://127.0.0.1:4173 in Chrome or Edge.
-6. Keep the terminal open. Press Ctrl+C to stop the server.
+## Implemented in the source
 
-No npm install, database installation, API keys or paid services are required. You can also double-click Start_IlmiSpark.bat after installing Node.js, then open the address printed in its window.
+- Class overview with ten fictional sample learners.
+- Learner-code creation and duplicate-code checking.
+- Baseline and reassessment score entry.
+- Revision activities grouped by topic and saved selections.
+- Matched-score comparisons and progress calculations.
+- Local browser persistence using IndexedDB.
+- JSON backup export and a service-worker caching/fallback mechanism.
 
-Do not double-click public/index.html: use the local server so browser storage and service-worker features have a suitable origin.
+No cloud sync, staff accounts or application-level encryption are included. There is no completed React/TypeScript/Tailwind rewrite. Offline reopening, mobile layout, printing and accessibility require further testing.
 
-## Publish on GitHub Pages
+## Stack
 
-This project includes a GitHub Actions workflow that publishes the `public` folder as a static GitHub Pages site. The Node server is not used by GitHub Pages.
+HTML · CSS · Vanilla JavaScript · IndexedDB · Service Workers · Node.js built-in HTTP server
 
-1. Create a GitHub repository and push this project to its `main` branch.
-2. In the repository, open **Settings > Pages** and set **Source** to **GitHub Actions**.
-3. Wait for the **Deploy to GitHub Pages** workflow to finish under the **Actions** tab.
-4. Open the URL shown by the workflow (usually `https://YOUR-USERNAME.github.io/REPOSITORY-NAME/`).
+## Code structure
 
-The app stores records in the browser's IndexedDB. Each browser, device and deployed site has separate records; GitHub Pages does not provide cloud sync or a database. Use fictional learner codes only.
+```
+index.html     Application shell and navigation
+style.css      Layout and presentation
+app.js         Rendering, assessment logic, browser storage
+sw.js          Asset cache and network-failure fallback
+server.cjs     Local development HTTP server
+package.json   Local start scripts
+Start_IlmiSpark.bat  Windows launcher
+```
 
-## Included files
+## Run locally
 
-- public/index.html: application shell and navigation
-- public/style.css: responsive layout and print styles
-- public/app.js: class setup, topic assessments, local storage, revision and progress logic
-- public/sw.js: application caching and network-failure fallback
-- server.cjs: dependency-free, local-only Node HTTP server
-- package.json: npm start and npm run dev commands
-- Start_IlmiSpark.bat: Windows launcher
-- .github/workflows/deploy-pages.yml: GitHub Pages deployment workflow
+The main branch has static files at the repository root, but server.cjs currently expects them in public/. As written, npm start launches the server but its asset paths need correcting before the app can be served successfully.
+
+**Temporary local-only workaround:** use a separate disposable local clone and copy the four static files into the expected public/ directory. This does not require changing or publishing the remote branch. Node.js 18+ is required.
+
+```bash
+git clone https://github.com/yusufdauda1017/IlmiSpark.git
+cd IlmiSpark
+mkdir -p public
+cp index.html style.css app.js sw.js public/
+npm start
+```
+
+Windows PowerShell equivalent after cloning and entering the directory:
+
+```powershell
+New-Item -ItemType Directory -Force public | Out-Null
+Copy-Item index.html,style.css,app.js,sw.js public/
+npm start
+```
+
+Open http://127.0.0.1:4173 and keep the terminal open. No dependency installation or API credentials are needed. The workaround is based on reading the server source and is not an independently executed test in this audit. To make GitHub Pages publishing reproducible, align the static file layout with the chosen deployment method, then configure and verify Pages. No deployment workflow exists in main at the reviewed revision.
 
 ## Five-minute demonstration
 
-1. Overview starts with 10 fictional learners and baseline fractions scores.
-2. My classroom: add a unique learner code. Use fictional data only.
-3. Assessments: edit marks (0-2 per topic), click Save assessment, then reload to check persistence.
-4. Revision studio: review topic groups and select an activity. Selection is retained after reload.
-5. Assessments: select Reassessment and enter L01 and L02 scores as 2, 2, 1 each. Save.
-6. Learning progress: the original sample baselines for L01/L02 produce 25% baseline, 83% reassessment and +58 percentage points across six matched scores. This is a software test, not real improvement evidence.
-7. Export backup downloads the current class as JSON. An import interface is not implemented.
+1. Start with the sample class and inspect baseline scores.
+2. Add a fictional learner code; try a duplicate to check validation.
+3. Change one assessment, save, and reload to check persistence.
+4. Choose a revision activity.
+5. Enter reassessment scores for matching learner/topic pairs and compare results.
+6. Export JSON to demonstrate a local backup.
 
-## Storage and offline limitations
+The included sample scenario is not evidence of improved learner attainment. Use only fictional learner identifiers and marks.
 
-Records live in IndexedDB in this browser profile at this exact address. Different browsers, profiles, hostnames or ports have separate records. Clearing site data deletes records. Export backups before clearing data.
+## Verification and limitations
 
-The service worker caches the application after the first successful load. Disconnected reopening still needs user-device verification; do not claim complete offline reliability from the code alone. To test locally, first load and reload the app while the server is running, stop the server, then reload the page and check the workflow. Record any failures.
+The previous project README reports successful JavaScript syntax checks and selected desktop checks (score editing and persistence, revision selection persistence, duplicate learner-code rejection and matched reassessment calculations). These are historical checks reported by the project, not results independently reproduced for this README. Recheck the local server layout, data persistence across reloads, duplicate handling, progress calculation, service-worker cache, offline refresh, mobile/keyboard navigation and print styles. Document actual test results.
 
-This is a development server, bound to your own computer; it is not a public hosting service. When changing cached files, you may need to unregister the service worker in browser developer tools and reload. Avoid clearing IndexedDB if you wish to retain records.
+Each browser profile, device and origin stores its own records. Clearing site data deletes local records. A backup export is provided; an import UI is not implemented. Accessibility, security, production data protection and teacher validation remain outstanding.
 
-## Verification already performed
-
-- JavaScript syntax checks passed.
-- Selected desktop browser tasks passed: score edit/save/reload; revision selection persistence; learner creation and duplicate-code rejection; matched reassessment calculations and persistence.
-- No teacher or learner testing has occurred. Full offline, mobile, printing, accessibility and security testing remain outstanding.
-
-## Important development boundaries
-
-Only use fictional learner codes and sample marks. There is no staff login, application-level encryption, cloud sync, multi-school administration or production data protection. Example educational activities require qualified teacher review. A score below 2/2 flags a possible support need; it does not establish mastery or diagnose a learner.
-
-Current screenshot evidence refers to this plain-JavaScript demonstration. React, TypeScript and Tailwind CSS are the next planned implementation.
+The source and supporting evidence files are included in the repository. Use demonstration-only content when sharing screenshots.
