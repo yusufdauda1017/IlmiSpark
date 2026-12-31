@@ -2,7 +2,7 @@
 
 A browser-based prototype that helps a teacher organise a fictional class, record baseline mathematics assessments, plan revision and compare reassessment scores.
 
-**Status:** Prototype, not a deployed school information system · [Source](https://github.com/yusufdauda1017/IlmiSpark) · Public demo not yet verified
+**Status:** Prototype, not a deployed school information system · [Source](https://github.com/yusufdauda1017/IlmiSpark) · [Owner-provided demo](https://ilmispark.netlify.app/) (availability not independently verified)
 
 ## Overview
 
@@ -38,27 +38,15 @@ Start_IlmiSpark.bat  Windows launcher
 
 ## Run locally
 
-The main branch has static files at the repository root, but server.cjs currently expects them in public/. As written, npm start launches the server but its asset paths need correcting before the app can be served successfully.
-
-**Temporary local-only workaround:** use a separate disposable local clone and copy the four static files into the expected public/ directory. This does not require changing or publishing the remote branch. Node.js 18+ is required.
+The development server serves only the four application assets from the repository root. Node.js 18+ is required.
 
 ```bash
 git clone https://github.com/yusufdauda1017/IlmiSpark.git
 cd IlmiSpark
-mkdir -p public
-cp index.html style.css app.js sw.js public/
 npm start
 ```
 
-Windows PowerShell equivalent after cloning and entering the directory:
-
-```powershell
-New-Item -ItemType Directory -Force public | Out-Null
-Copy-Item index.html,style.css,app.js,sw.js public/
-npm start
-```
-
-Open http://127.0.0.1:4173 and keep the terminal open. No dependency installation or API credentials are needed. The workaround is based on reading the server source and is not an independently executed test in this audit. To make GitHub Pages publishing reproducible, align the static file layout with the chosen deployment method, then configure and verify Pages. No deployment workflow exists in main at the reviewed revision.
+Open http://127.0.0.1:4173 and keep the terminal open. No dependency installation or API credentials are needed. Run `npm test` for HTTP smoke tests covering assets, HEAD requests, unknown paths and unsupported methods.
 
 ## Five-minute demonstration
 
@@ -73,7 +61,7 @@ The included sample scenario is not evidence of improved learner attainment. Use
 
 ## Verification and limitations
 
-The previous project README reports successful JavaScript syntax checks and selected desktop checks (score editing and persistence, revision selection persistence, duplicate learner-code rejection and matched reassessment calculations). These are historical checks reported by the project, not results independently reproduced for this README. Recheck the local server layout, data persistence across reloads, duplicate handling, progress calculation, service-worker cache, offline refresh, mobile/keyboard navigation and print styles. Document actual test results.
+The previous project README reports successful JavaScript syntax checks and selected desktop checks (score editing and persistence, revision selection persistence, duplicate learner-code rejection and matched reassessment calculations). These are historical checks reported by the project, not results independently reproduced for this README. The proposed root-directory fix passed three local Node.js HTTP smoke tests. Recheck data persistence across reloads, duplicate handling, progress calculation, service-worker cache, offline refresh, mobile/keyboard navigation and print styles. Document actual test results.
 
 Each browser profile, device and origin stores its own records. Clearing site data deletes local records. A backup export is provided; an import UI is not implemented. Accessibility, security, production data protection and teacher validation remain outstanding.
 
