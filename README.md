@@ -2,7 +2,7 @@
 
 A browser-based prototype that helps a teacher organise a fictional class, record baseline mathematics assessments, plan revision and compare reassessment scores.
 
-**Status:** Prototype, not a deployed school information system · [Source](https://github.com/yusufdauda1017/IlmiSpark) · [Owner-provided demo](https://ilmispark.netlify.app/) (availability not independently verified)
+**Status:** Prototype, not a deployed school information system · [Source](https://github.com/yusufdauda1017/IlmiSpark) · [Live demo](https://ilmispark.netlify.app/) (homepage loaded on 1 January 2027; full workflow verification pending)
 
 ## Overview
 
