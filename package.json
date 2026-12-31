@@ -3,6 +3,12 @@
   "version": "0.1.0",
   "private": true,
   "description": "IlmiSpark classroom demonstration with local browser storage",
-  "scripts": {"start": "node server.cjs", "dev": "node server.cjs"},
-  "engines": {"node": ">=18"}
+  "scripts": {
+    "start": "node server.cjs",
+    "dev": "node server.cjs",
+    "test": "node --test tests/server.test.cjs"
+  },
+  "engines": {
+    "node": ">=18"
+  }
 }
